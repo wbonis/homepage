@@ -192,3 +192,9 @@ export function loadChallengeConfig(rawEnv: Env, dev = false): ChallengeConfigRe
 		net: net(parsedNet.data),
 	};
 }
+
+/** Client IP source and limits only, for routes without mail or ALTCHA (null: invalid). */
+export function loadNetConfig(rawEnv: Env, dev = false): NetConfig | null {
+	const parsed = z.object(netShape).safeParse(dev ? withDevDefaults(rawEnv).env : rawEnv);
+	return parsed.success ? net(parsed.data) : null;
+}

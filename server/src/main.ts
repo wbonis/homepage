@@ -7,6 +7,7 @@ import { parseArgs } from 'node:util';
 import { createContactHandler } from './handler.ts';
 import { createAppServer } from './http.ts';
 import { consoleLogger } from './log.ts';
+import { createXmasHandler } from './xmas-handler.ts';
 
 const { values } = parseArgs({
 	options: { dev: { type: 'boolean', default: false }, client: { type: 'string' } },
@@ -20,7 +21,8 @@ const handler = createContactHandler({
 	dev: values.dev,
 	log: consoleLogger,
 });
-const server = createAppServer({ handler, clientDir, log: consoleLogger });
+const xmas = createXmasHandler({ env: () => process.env, dev: values.dev, log: consoleLogger });
+const server = createAppServer({ handler, xmas, clientDir, log: consoleLogger });
 const port = Number(process.env.PORT ?? 8788);
 
 server.listen(port, () => {
