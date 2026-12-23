@@ -117,8 +117,9 @@ visitor lights one of 23 houses, everybody sees it; after that, sky lanterns.
   Browsers that already lit a house keep their own "done" mark.
 - Everything else runs in the browser: the globe (WebGL2), the elves' choir (Web Audio, no files),
   seven hidden Xmas eggs (kept in `localStorage`).
-- The page is not in the PWA. `public/xmas-sw.js` helps visitors whose old service worker would
-  answer `/xmas/` with the desktop app.
+- The page is not in the PWA. Service workers from before the page existed answer
+  `/xmas/` with the desktop app; `public/xmas-sw.js` replaces such a worker once, without the
+  update prompt, and keeps the old assets for tabs that are still open.
 
 ## CSP
 

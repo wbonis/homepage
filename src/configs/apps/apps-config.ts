@@ -112,6 +112,13 @@ const appstore = create_app_config({
 	width: 900,
 });
 
+const xmas = create_app_config({
+	title: 'Xmas-Dorf',
+	resizable: true,
+	should_open_window: false,
+	external_action: () => window.open('/xmas/', '_blank'),
+});
+
 const viewSource = create_app_config({
 	title: `Quellcode`,
 	resizable: true,
@@ -136,6 +143,7 @@ export const apps_config = {
 	calendar,
 	calculator,
 	fotos,
+	xmas,
 	wallpapers,
 	'view-source': viewSource,
 };

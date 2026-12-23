@@ -21,13 +21,13 @@
 
 	export function open() {
 		is_open = true;
-		on_open();
+		on_open?.();
 	}
 
 	export function close(message?: string) {
 		is_open = false;
 
-		on_close(message);
+		on_close?.(message);
 
 		return message;
 	}
