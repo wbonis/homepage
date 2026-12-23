@@ -1,4 +1,4 @@
-// The Node server behind Passenger on Plesk: /api/altcha and /api/contact, plus the static
+// The Node server behind Passenger on Plesk: /api/altcha, /api/contact, /api/xmas/*, plus the static
 // desktop app from client/. nginx serves existing files itself ("smart static"), so Node mostly
 // sees "/" and missing files; it still serves client/ completely (also for local runs) and sets
 // the cache headers itself: hashed /assets/ immutable, everything else revalidated. Unit tests: server/test/http.test.ts.
@@ -9,14 +9,17 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import type { createContactHandler } from './handler.ts';
 import type { Logger } from './log.ts';
+import type { createXmasHandler } from './xmas-handler.ts';
 
 /** Largest body read from the socket; the handler's own limit (32 KB) is below it. */
 export const MAX_REQUEST_BYTES = 64 * 1024;
 
 type ContactHandler = ReturnType<typeof createContactHandler>;
+type XmasHandler = ReturnType<typeof createXmasHandler>;
 
 export interface AppOptions {
 	handler: ContactHandler;
+	xmas: XmasHandler;
 	/** Folder with the built site (deploy branch: client/) */
 	clientDir: string;
 	log: Logger;
@@ -143,18 +146,23 @@ async function writeResponse(res: ServerResponse, response: Response) {
 	await pipeline(Readable.fromWeb(response.body as import('node:stream/web').ReadableStream), res);
 }
 
-const API_ROUTES: Record<string, { method: string; run: 'post' | 'challenge' }> = {
-	'/api/contact': { method: 'POST', run: 'post' },
-	'/api/altcha': { method: 'GET', run: 'challenge' },
-};
+type Run = (request: Request, socketAddress?: string) => Promise<Response>;
+type Routes = Record<string, { method: string; run: Run }>;
+
+const apiRoutes = (handler: ContactHandler, xmas: XmasHandler): Routes => ({
+	'/api/contact': { method: 'POST', run: handler.post },
+	'/api/altcha': { method: 'GET', run: handler.challenge },
+	'/api/xmas/village': { method: 'GET', run: xmas.village },
+	'/api/xmas/light': { method: 'POST', run: xmas.light },
+});
 
 async function serveApi(
-	handler: ContactHandler,
+	routes: Routes,
 	req: IncomingMessage,
 	res: ServerResponse,
 	pathname: string,
 ) {
-	const route = API_ROUTES[pathname.replace(/\/$/, '')];
+	const route = routes[pathname.replace(/\/$/, '')];
 	if (!route) return sendText(res, 404, 'Not Found\n');
 	if (req.method !== route.method) {
 		return sendText(res, 405, 'Method Not Allowed\n', { allow: route.method });
@@ -174,17 +182,21 @@ async function serveApi(
 		headers: toHeaders(req),
 		body: body ? new Uint8Array(body) : undefined,
 	});
-	const response = await handler[route.run](request, req.socket.remoteAddress);
+	const response = await route.run(request, req.socket.remoteAddress);
 	await writeResponse(res, response);
 }
 
-export function createAppServer({ handler, clientDir, log }: AppOptions): Server {
+export function createAppServer({ handler, xmas, clientDir, log }: AppOptions): Server {
+	const routes = apiRoutes(handler, xmas);
 	return createServer(async (req, res) => {
 		try {
 			const { pathname } = new URL(req.url ?? '/', 'http://localhost');
 			if (pathname === '/api' || pathname.startsWith('/api/'))
-				await serveApi(handler, req, res, pathname);
-			else await serveStatic(clientDir, req, res, pathname);
+				await serveApi(routes, req, res, pathname);
+			else if (pathname === '/xmas') {
+				res.writeHead(301, { location: '/xmas/', 'cache-control': 'no-cache' });
+				res.end();
+			} else await serveStatic(clientDir, req, res, pathname);
 		} catch (err) {
 			log.error('request failed', { message: err instanceof Error ? err.message : String(err) });
 			if (!res.headersSent) sendText(res, 500, 'Internal Server Error\n');

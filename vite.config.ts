@@ -11,7 +11,9 @@ import { prefetch } from './prefetch-plugin.ts';
 import { blogSeo } from './blog-seo-plugin.ts';
 import { photosManifest } from './photos-plugin.ts';
 
-const commitDate = execSync('git log -1 --format="%cd" --date=format:"%Y.%m.%d %H:%M"').toString().trim();
+const commitDate = execSync('git log -1 --format="%cd" --date=format:"%Y.%m.%d %H:%M"')
+	.toString()
+	.trim();
 const commitHash = execSync('git log -1 --format="%h"').toString().trim();
 
 export default defineConfig({
@@ -23,6 +25,12 @@ export default defineConfig({
 
 		UnpluginIcons({ autoInstall: true, compiler: 'svelte' }),
 		VitePWA({
+			// /xmas/ is a page of its own, not part of the desktop app (public/xmas-sw.js)
+			workbox: {
+				globIgnores: ['**/node_modules/**/*', 'xmas/**', '**/xmas-*'],
+				navigateFallbackDenylist: [/^\/xmas/],
+				importScripts: ['xmas-sw.js'],
+			},
 			includeAssets: [
 				'robots.txt',
 				'app-icons/finder/32.png',
@@ -79,6 +87,12 @@ export default defineConfig({
 	build: {
 		minify: 'terser',
 		cssMinify: 'lightningcss',
+		rollupOptions: {
+			input: {
+				index: new URL('./index.html', import.meta.url).pathname,
+				xmas: new URL('./xmas/index.html', import.meta.url).pathname,
+			},
+		},
 	},
 	define: {
 		__APP_VERSION__: JSON.stringify(`${commitDate} (${commitHash})`),

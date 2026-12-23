@@ -10,6 +10,7 @@ import type { Server } from 'node:http';
 import { createContactHandler } from '../src/handler.ts';
 import { createAppServer, MAX_REQUEST_BYTES } from '../src/http.ts';
 import type { Logger } from '../src/log.ts';
+import { createXmasHandler } from '../src/xmas-handler.ts';
 
 const quiet: Logger = { info() {}, warn() {}, error() {} };
 let dir: string;
@@ -34,7 +35,12 @@ before(async () => {
 		send: async () => {},
 		log: quiet,
 	});
-	server = createAppServer({ handler, clientDir: client, log: quiet });
+	const xmas = createXmasHandler({
+		env: () => ({ CLIENT_IP_HEADER: 'socket' }),
+		dev: false,
+		log: quiet,
+	});
+	server = createAppServer({ handler, xmas, clientDir: client, log: quiet });
 	await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
 	base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 });
@@ -109,6 +115,20 @@ test('API routes, with and without trailing slash; wrong method 405; unknown 404
 	const unknown = await fetch(`${base}/api/nope`);
 	assert.equal(unknown.status, 404);
 	await unknown.body?.cancel();
+});
+
+test('/xmas redirects to the folder, its API answers through the server', async () => {
+	const res = await fetch(`${base}/xmas`, { redirect: 'manual' });
+	assert.equal(res.status, 301);
+	assert.equal(res.headers.get('location'), '/xmas/');
+	const lit = await fetch(`${base}/api/xmas/light`, {
+		method: 'POST',
+		headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ id: crypto.randomUUID(), house: 4 }),
+	});
+	assert.equal(lit.status, 200);
+	const village = await fetch(`${base}/api/xmas/village`);
+	assert.deepEqual((await village.json()).data, { houses: [4], lanterns: 0 });
 });
 
 test('a body larger than the limit is refused with 413', async () => {

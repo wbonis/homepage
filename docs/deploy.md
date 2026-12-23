@@ -100,10 +100,25 @@ repo, which is public). Read at request time from `process.env`. Staging: relay.
 | `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_SECONDS` | no (5, 600) | posts per IP and window |
 | `CHALLENGE_LIMIT_MAX` | no (30) | challenges per IP and window |
 | `MAIL_LIMIT_PER_HOUR` | no (30) | mails per hour from all visitors; 10 on Plesk |
+| `DATA_DIR` | no (in memory) | folder for the lights of `/xmas/` (`xmas.sqlite`), outside the deploy path; staging and live need different ones. Without it the lights are lost whenever the Node process restarts |
 | `MAIL_TRANSPORT` | no (smtp) | `json` only with `--dev` |
 
 Limits and the ALTCHA replay store live in process memory (reset on restart, per Passenger
 process): accepted risk, as on truenas.
+
+## Christmas village (`/xmas/`)
+
+A page of its own next to the desktop app: `xmas/index.html`, `src/xmas/`, `public/xmas/`. Every
+visitor lights one of 23 houses, everybody sees it; after that, sky lanterns.
+
+- `GET /api/xmas/village` (polled every 5 s), `POST /api/xmas/light` `{ id, house? }`: one light per
+  random browser id, 20 posts per address in 10 minutes, at most 5000 lights. No address or name is stored.
+- Start again from a dark village: stop the app, delete `xmas.sqlite*` in `DATA_DIR`, restart.
+  Browsers that already lit a house keep their own "done" mark.
+- Everything else runs in the browser: the globe (WebGL2), the elves' choir (Web Audio, no files),
+  seven hidden Xmas eggs (kept in `localStorage`).
+- The page is not in the PWA. `public/xmas-sw.js` helps visitors whose old service worker would
+  answer `/xmas/` with the desktop app.
 
 ## CSP
 

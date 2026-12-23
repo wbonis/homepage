@@ -172,8 +172,8 @@ export function blogSeo(): Plugin {
 			}
 		},
 
-		transformIndexHtml(html) {
-			if (blogPosts.length === 0) return html;
+		transformIndexHtml(html, ctx) {
+			if (blogPosts.length === 0 || ctx.path !== '/index.html') return html;
 
 			const blogSection = buildNoscriptBlogHtml(blogPosts.slice(0, 15));
 

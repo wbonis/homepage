@@ -59,6 +59,10 @@ Small utilities: `create-app-config`, `create-menu-config`, `fade`, `sleep`, `ra
 - **`prefetch-plugin.ts`** — Injects `<link rel="prefetch">` tags for all build chunks (excluding `.webp`) into `index.html` at build time
 - **`blog-seo-plugin.ts`** — Fetches blog posts from `https://blog.stylite.de/blog/index.xml` (RSS) at build time, injects them as `<noscript>` HTML for SEO, generates `sitemap.xml` (only `bonis.de` URLs), and adds JSON-LD structured data
 
+## Christmas village (`/xmas/`)
+
+Separate page without Svelte: `xmas/index.html` + `src/xmas/` (WebGL2 snow globe), shared lights through `server/src/xmas-*.ts`. Details: `docs/deploy.md`. Tests: `tests/xmas.test.ts`, `server/test/xmas.test.ts`.
+
 ## SEO / `index.html`
 
 The `<noscript>` block in `index.html` is the canonical SEO fallback for crawlers. Its content **must match real data from the apps** — never use placeholder or fake content. Source of truth for each section:
