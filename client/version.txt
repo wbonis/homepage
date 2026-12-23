@@ -1,3 +1,3 @@
-Commit: 64008be (fix: immutable only for existing /assets/ files, not for 404s)
-Built: 2026-10-30 15:15 CET
+Commit: 549acc3 (feat: Christmas village in a snow globe at /xmas/ with shared lights)
+Built: 2026-12-23 18:49 CET
 Target: staging

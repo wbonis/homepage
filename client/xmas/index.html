@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>In diesem Dorf fehlt noch dein Licht</title>
+		<meta name="description" content="Eine Schneekugel von Wim. Schütteln erlaubt." />
+		<meta name="robots" content="noindex" />
+		<meta name="theme-color" content="#070b1c" />
+		<link rel="icon" href="/xmas/icon.svg" type="image/svg+xml" />
+		<meta property="og:locale" content="de_DE" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="In diesem Dorf fehlt noch dein Licht" />
+		<meta property="og:description" content="Eine Schneekugel von Wim. Schütteln erlaubt." />
+		<meta property="og:url" content="https://www.bonis.de/xmas/" />
+		<meta property="og:image" content="https://www.bonis.de/xmas/og.jpg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script type="module" crossorigin src="/assets/xmas-CgDJWq4Q.js"></script>
+		<link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-axk1WA_r.js">
+		<link rel="stylesheet" crossorigin href="/assets/xmas-CroMM9X5.css">
+	<link rel="manifest" href="/manifest.webmanifest"></head>
+	<body>
+		<canvas id="globe" aria-hidden="true"></canvas>
+		<img id="still" src="/xmas/og.jpg" alt="Schneekugel mit einem verschneiten Dorf" />
+
+		<div id="stage" aria-hidden="true"><span id="actor"></span></div>
+
+		<header>
+			<div>
+				<p id="count" role="status"></p>
+				<p id="eggs" hidden></p>
+			</div>
+			<button id="sound" type="button" aria-pressed="true" aria-label="Ton ausschalten">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
+					<path class="waves" d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" />
+					<path class="cross" d="m15.5 9.5 5 5m0-5-5 5" />
+				</svg>
+			</button>
+		</header>
+
+		<p id="parade" aria-hidden="true"></p>
+		<p id="note" role="status"></p>
+
+		<div id="bubble" role="status">
+			<strong id="bubble-house"></strong>
+			<span id="bubble-text"></span>
+		</div>
+
+		<main>
+			<h1 id="hint">Schüttel mich. Oder stell mich auf den Kopf.</h1>
+			<div class="row">
+				<button id="light" class="primary" type="button">Licht anzünden</button>
+				<button id="share" class="primary" type="button" hidden>Link teilen</button>
+				<button id="shake" type="button">Schütteln</button>
+				<button id="read" type="button" hidden>Brief</button>
+			</div>
+		</main>
+
+		<section id="letter" aria-label="Brief von Wim" inert>
+			<div class="paper">
+				<p id="letter-house"></p>
+				<h2>Frohe Weihnachten!</h2>
+				<p>Schön, dass du in meinem Dorf Licht gemacht hast.</p>
+				<p>Ich wünsche dir warme Füße, gutes Essen und Menschen, die du magst.</p>
+				<p id="letter-star" hidden>Und schau mal hoch: Der Stern ist da.</p>
+				<p class="sign">Dein Wim</p>
+				<p class="ps">
+					PS: Der Osterhase war zu früh dran und hat 7 Xmas-Eier versteckt. Dreh die Kugel, zoom
+					hinein, stell sie auf den Kopf.
+				</p>
+				<div class="row">
+					<button id="letter-share" class="primary" type="button">Link teilen</button>
+					<button id="letter-close" type="button">Zum Dorf</button>
+				</div>
+			</div>
+		</section>
+
+	</body>
+</html>
