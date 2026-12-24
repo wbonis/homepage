@@ -1,8 +1,9 @@
-// Part of the service worker (workbox importScripts, see vite.config.ts). Workers from before
-// /xmas/ existed answer that address with the desktop app. Such a worker is replaced at once,
-// even when no tab is on /xmas/ yet: waiting for the update prompt would leave the next visit
-// to /xmas/ stuck on the desktop. Workers that know the page keep the normal update prompt.
-const KNOWS_XMAS = 'xmas-known';
+// Part of the service worker (workbox importScripts, see vite.config.ts). The desktop app is
+// only at /, but older workers answer every address with it, so pages like /xmas/ or /silvester/
+// would show the desktop. Such a worker is replaced at once, even when no tab is on one of these
+// pages yet: waiting for the update prompt would leave the next visit stuck on the desktop.
+// Workers that leave the other pages alone keep the normal update prompt.
+const LEAVES_PAGES_ALONE = 'pages-known';
 // Files of the replaced version, for desktop tabs that are still open with it
 const OLD_ASSETS = 'xmas-old-assets';
 let takeOver = false;
@@ -21,7 +22,7 @@ async function keepOldAssets() {
 }
 
 async function prepare() {
-	const known = await caches.has(KNOWS_XMAS);
+	const known = await caches.has(LEAVES_PAGES_ALONE);
 	if (known) {
 		await caches.delete(OLD_ASSETS);
 		return;
@@ -32,23 +33,21 @@ async function prepare() {
 		await self.skipWaiting();
 		return;
 	}
-	await caches.open(KNOWS_XMAS);
+	await caches.open(LEAVES_PAGES_ALONE);
 }
 
-async function showVillage() {
-	await caches.open(KNOWS_XMAS);
+async function showPages() {
+	await caches.open(LEAVES_PAGES_ALONE);
 	await self.clients.claim();
 	const tabs = await self.clients.matchAll({ type: 'window' });
-	tabs
-		.filter((tab) => new URL(tab.url).pathname.startsWith('/xmas'))
-		.forEach((tab) => tab.navigate('/xmas/'));
+	tabs.filter((tab) => new URL(tab.url).pathname !== '/').forEach((tab) => tab.navigate(tab.url));
 }
 
 self.addEventListener('install', (event) => event.waitUntil(prepare()));
 
 self.addEventListener('activate', () => {
 	// not in waitUntil: the reloaded page waits for the activation to end, so that would deadlock
-	if (takeOver) void showVillage();
+	if (takeOver) void showPages();
 });
 
 // File names in /assets/ carry a hash, so any cached copy is the right one

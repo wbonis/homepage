@@ -1,5 +1,5 @@
 // The cues: matches, bells, bangs. The music itself is in music.ts.
-import { type Audio, type Graph, noise, tone } from './audio.ts';
+import { type Audio, type Graph, noise, tone } from '../greetings/audio.ts';
 import { scream } from './choir.ts';
 import type { Effect } from './gags.ts';
 import { createMusic, type Mood } from './music.ts';

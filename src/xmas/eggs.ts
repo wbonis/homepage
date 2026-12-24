@@ -1,7 +1,7 @@
 // Xmas eggs: the Easter bunny came four months early and hid seven eggs in the village. All of
 // them are out of sight at first; turning, zooming and tipping the globe over brings them out.
 import { groundAt } from './layout.ts';
-import type { Vec3 } from './mat.ts';
+import type { Vec3 } from '../greetings/mat.ts';
 import type { Line } from './gags.ts';
 
 export type Surprise = 'party' | 'sled' | 'fireworks' | 'storm' | 'spin' | 'disco' | 'blackout';

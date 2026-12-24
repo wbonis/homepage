@@ -186,6 +186,9 @@ async function serveApi(
 	await writeResponse(res, response);
 }
 
+/** Pages in a folder of their own: the address without the slash leads there */
+const PAGES = new Set(['/xmas', '/silvester']);
+
 export function createAppServer({ handler, xmas, clientDir, log }: AppOptions): Server {
 	const routes = apiRoutes(handler, xmas);
 	return createServer(async (req, res) => {
@@ -193,8 +196,8 @@ export function createAppServer({ handler, xmas, clientDir, log }: AppOptions): 
 			const { pathname } = new URL(req.url ?? '/', 'http://localhost');
 			if (pathname === '/api' || pathname.startsWith('/api/'))
 				await serveApi(routes, req, res, pathname);
-			else if (pathname === '/xmas') {
-				res.writeHead(301, { location: '/xmas/', 'cache-control': 'no-cache' });
+			else if (PAGES.has(pathname)) {
+				res.writeHead(301, { location: `${pathname}/`, 'cache-control': 'no-cache' });
 				res.end();
 			} else await serveStatic(clientDir, req, res, pathname);
 		} catch (err) {

@@ -8,10 +8,12 @@ export function prefetch(): Plugin {
 		apply: 'build',
 
 		transformIndexHtml: (html, ctx) => {
-			// /xmas/ is a page of its own: neither gets nor causes prefetches
+			// the greeting pages are on their own: they neither get nor cause prefetches
 			if (ctx.path !== '/index.html') return html;
 			const tags = Object.keys(ctx.bundle)
-				.filter((v) => !v.toString().endsWith('webp') && !v.toString().includes('xmas'))
+				.filter(
+					(v) => !v.toString().endsWith('webp') && !/xmas|silvester|greetings/.test(v.toString()),
+				)
 				.map(
 					(chunkName) =>
 						({

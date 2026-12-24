@@ -1,7 +1,7 @@
 // The elves' rehearsal: plays the arranged tunes with the choir (choir.ts). Notes are booked a
 // little ahead on the audio clock. Shaking throws everybody off; upside down they sing slow and
 // deep. Before the star rises they are awful, after it they suddenly get it right.
-import type { Audio, Graph } from './audio.ts';
+import type { Audio, Graph } from '../greetings/audio.ts';
 import { giggle, type Line, singBa, singDum, singHum, singLead } from './choir.ts';
 import { arrange, TUNES, type Event, type Tune, type Voice } from './tunes.ts';
 

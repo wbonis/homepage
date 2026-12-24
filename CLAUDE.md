@@ -33,25 +33,31 @@ Server tests: `node --test` (`server/test/`, `tests/`); TDD for server and tools
 **Entry flow:** `index.html` → `src/main.ts` → `Desktop.svelte` → TopBar, WindowsArea, Dock, Wallpaper, BootupScreen
 
 ### State (`src/state/`)
+
 All state uses Svelte 5 `$state` runes. Key files:
+
 - `apps.svelte.ts` — open/close, z-index layering, fullscreen, drag state for all app windows
 - `preferences.svelte.ts` — theme (light/dark), accent color, wallpaper; persisted to localStorage via `persisted.svelte.ts`
 - `dock.svelte.ts` — dock visibility
 - `menubar.svelte.ts` — menu configs and notch visibility
 
 ### Apps (`src/components/apps/`)
+
 Each app (Finder, Terminal, Calendar, etc.) is a self-contained Svelte component rendered inside a `Window`. App metadata (title, default size, resizability) is defined in `src/configs/apps/apps-config.ts`. `AppNexus.svelte` acts as the app router.
 
 ### Configs (`src/configs/`)
+
 - `apps/apps-config.ts` — app definitions
 - `menu/` — menu bar and context menu structures
 - `theme/colors.config.ts` — accent color HSL values
 - `wallpapers/wallpaper.config.ts` — wallpaper definitions
 
 ### Actions (`src/actions/`)
+
 Reusable Svelte actions: `click-outside`, `focus-outside`, `elevation`, `trap-focus`, `portal`.
 
 ### Helpers (`src/helpers/`)
+
 Small utilities: `create-app-config`, `create-menu-config`, `fade`, `sleep`, `random`.
 
 ## Custom Vite Plugins
@@ -62,6 +68,14 @@ Small utilities: `create-app-config`, `create-menu-config`, `fade`, `sleep`, `ra
 ## Christmas village (`/xmas/`)
 
 Separate page without Svelte: `xmas/index.html` + `src/xmas/` (WebGL2 snow globe), shared lights through `server/src/xmas-*.ts`. Details: `docs/deploy.md`. Tests: `tests/xmas.test.ts`, `server/test/xmas.test.ts`.
+
+## New Year's page (`/silvester/`)
+
+Separate page without Svelte and without a server part: `silvester/index.html` + `src/silvester/` (WebGL2). The same city is drawn in ten eras while scrolling; `timeline.ts` maps scroll position to eras (`style` picks the look in the shaders), `arrange.ts` arranges one melody per era; the finale and the Flight play recordings (`recordings.ts`, sources in `musik/README.md`). After the finale comes the Flight (`fly/`): a coast city with its own renderer, on autopilot or steered by the visitor; `silvester-flight.ts` is loaded late and must keep that name (prefetch and precache rules go by it). Terms: `GLOSSARY.md`. Code shared with the village: `src/greetings/`. Tests: `tests/silvester.test.ts`, `tests/silvester-flight.test.ts`.
+
+The photos in `src/silvester/fotos/` show Wim, family and friends. Wim decided on 2026-12-24 to have these in this public repository; ask before adding more. They are WebP, at most 720 px, without metadata. Without a file its frame is left out (`photos.ts`).
+
+A new page of this kind needs: an input in `vite.config.ts`, its name in the workbox `globIgnores` and in `prefetch-plugin.ts`, and a redirect in `server/src/http.ts` (`PAGES`).
 
 ## SEO / `index.html`
 
@@ -85,6 +99,7 @@ Wallpapers and assets are optimized via `vite-imagetools`. Import images with qu
 `/api/contact` and `/api/altcha` are served by the Node server in `server/` (Plesk/Passenger), ported from truenas-deutschland: self-hosted **ALTCHA** proof of work, honeypot, rate limits, same-origin check, nodemailer with STARTTLS required, input limits (name 2–100, email 254, subject 200, message 5000), generic errors to the client. Details and env var names: `docs/deploy.md`, `.env.example` (names only, the repo is public: never commit values).
 
 Two forms use it, both through `src/helpers/contact.ts`:
+
 1. **Mail app** (`src/components/apps/Mail/Mail.svelte`)
 2. **Bug report dialog** (`src/components/Desktop/ScreenOverlay.svelte`)
 

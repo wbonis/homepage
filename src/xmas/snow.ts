@@ -1,7 +1,7 @@
 // Snow inside the globe. A calm globe lets a few flakes fall while the rest lies on the ground;
 // shaking lifts everything and stirs it around. Turned over, it falls into the dome. Buffers are updated in place (hot loop).
 import { GLOBE_R, groundAt } from './layout.ts';
-import type { Vec3 } from './mat.ts';
+import type { Vec3 } from '../greetings/mat.ts';
 
 export interface Snow {
 	readonly count: number;

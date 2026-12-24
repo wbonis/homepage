@@ -1,6 +1,6 @@
 // Everything that flies besides snow: fireworks, chimney smoke, sky lanterns. All points of a
 // frame go into one buffer for the renderer (x y z size, r g b a premultiplied; a = 0 glows).
-import type { Vec3 } from './mat.ts';
+import type { Vec3 } from '../greetings/mat.ts';
 import type { Snow } from './snow.ts';
 
 interface Spark {

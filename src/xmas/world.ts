@@ -5,7 +5,7 @@ import { EGGS } from './eggs.ts';
 import type { Effect } from './gags.ts';
 import type { Quality } from './gl.ts';
 import { HOUSES, houseSpots } from './layout.ts';
-import { project, type Vec3 } from './mat.ts';
+import { project, type Vec3 } from '../greetings/mat.ts';
 import { KIND } from './mesh.ts';
 import { castRay } from './ray.ts';
 import { createRenderer } from './renderer.ts';

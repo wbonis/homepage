@@ -1,6 +1,6 @@
 // The things in the globe: ground, 23 houses, the big tree, small firs, and the wooden base.
 import { GLOBE_R, GROUND_Y, groundAt, houseSpots, type Spot } from './layout.ts';
-import type { Vec3 } from './mat.ts';
+import type { Vec3 } from '../greetings/mat.ts';
 import { EGGS } from './eggs.ts';
 import { createMesh, hex, KIND, type Mesh, type Place, placeAt } from './mesh.ts';
 

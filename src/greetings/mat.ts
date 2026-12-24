@@ -4,6 +4,8 @@
 export type Vec3 = readonly [number, number, number];
 export type Mat4 = readonly number[];
 
+export const identity: Mat4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+
 export function perspective(fovY: number, aspect: number, near: number, far: number): Mat4 {
 	const f = 1 / Math.tan(fovY / 2);
 	const nf = 1 / (near - far);

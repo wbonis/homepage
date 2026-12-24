@@ -1,11 +1,11 @@
 // /xmas/: the village in the snow globe. Wires the globe (world.ts), the shared lights
 // (village.ts, polled from the server), the eggs, sound and the DOM.
 import './xmas.css';
-import { createAudio } from './audio.ts';
+import { createAudio } from '../greetings/audio.ts';
 import { wireControls } from './controls.ts';
 import { ALL_EGGS, createBasket, EGGS, type Surprise } from './eggs.ts';
 import { ASIDES, GAGS, type Line, TUMBLES } from './gags.ts';
-import type { Vec3 } from './mat.ts';
+import type { Vec3 } from '../greetings/mat.ts';
 import { SNOWMAN, STAR_Y } from './scene.ts';
 import { createShakeMeter, listenToMotion } from './shake.ts';
 import { createSound } from './sound.ts';
@@ -26,7 +26,7 @@ function browserStorage(): VillageOptions['storage'] {
 }
 
 const shake = createShakeMeter();
-const audio = createAudio();
+const audio = createAudio('xmas-mute');
 const village = createVillage({ storage: browserStorage() });
 const basket = createBasket(browserStorage());
 const ui = createUi();

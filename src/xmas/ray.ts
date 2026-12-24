@@ -1,5 +1,5 @@
 // What is under the finger: a ray against every triangle of the scene. Runs once per tap.
-import type { Vec3 } from './mat.ts';
+import type { Vec3 } from '../greetings/mat.ts';
 import { FLOATS } from './mesh.ts';
 
 export interface Hit {

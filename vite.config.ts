@@ -25,11 +25,16 @@ export default defineConfig({
 
 		UnpluginIcons({ autoInstall: true, compiler: 'svelte' }),
 		VitePWA({
-			// /xmas/ is a page of its own, not part of the desktop app (public/xmas-sw.js)
+			// The desktop app is only at /; the greeting pages are on their own (public/pages-sw.js)
 			workbox: {
-				globIgnores: ['**/node_modules/**/*', 'xmas/**', '**/xmas-*'],
-				navigateFallbackDenylist: [/^\/xmas/],
-				importScripts: ['xmas-sw.js'],
+				globIgnores: [
+					'**/node_modules/**/*',
+					'{xmas,silvester}/**',
+					'**/{xmas,silvester,greetings}-*',
+					'pages-sw.js',
+				],
+				navigateFallbackAllowlist: [/^\/(\?.*)?$/],
+				importScripts: ['pages-sw.js'],
 			},
 			includeAssets: [
 				'robots.txt',
@@ -91,6 +96,11 @@ export default defineConfig({
 			input: {
 				index: new URL('./index.html', import.meta.url).pathname,
 				xmas: new URL('./xmas/index.html', import.meta.url).pathname,
+				silvester: new URL('./silvester/index.html', import.meta.url).pathname,
+			},
+			output: {
+				// one recognizable name, so the desktop app does not load it ahead
+				manualChunks: (id) => (id.includes('/src/greetings/') ? 'greetings-shared' : undefined),
 			},
 		},
 	},

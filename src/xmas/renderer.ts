@@ -1,7 +1,8 @@
 // Draws one frame of the globe: sky, village, points (snow, sparks, lanterns), glass.
-import { createFrame, program, type Quality, vertexArray } from './gl.ts';
+import { program, vertexArray } from '../greetings/webgl.ts';
+import { createFrame, type Quality } from './gl.ts';
 import { GLOBE_R, houseSpots } from './layout.ts';
-import type { Mat4, Vec3 } from './mat.ts';
+import type { Mat4, Vec3 } from '../greetings/mat.ts';
 import { FLOATS } from './mesh.ts';
 import { buildScene } from './scene.ts';
 import {

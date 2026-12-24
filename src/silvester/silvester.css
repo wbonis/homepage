@@ -1,0 +1,149 @@
+/* The page: one tall section per era. The texts of an era are fixed to the screen, but clipped
+   by their section, so its upper edge wipes over texts and canvas alike. Looks: eras.css */
+@import './eras.css';
+@import './photos.css';
+@import './fly/fly.css';
+
+:root {
+	--gap: max(18px, env(safe-area-inset-left));
+	--low: calc(100lvh - 100svh + max(22px, env(safe-area-inset-bottom)));
+	color-scheme: dark;
+}
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html {
+	background: #000;
+	overscroll-behavior: none;
+}
+body {
+	margin: 0;
+	color: #fff;
+	font:
+		400 16px/1.45 system-ui,
+		-apple-system,
+		'Segoe UI',
+		sans-serif;
+	-webkit-tap-highlight-color: transparent;
+	-webkit-text-size-adjust: 100%;
+	overflow-x: hidden;
+}
+h1,
+h2,
+p {
+	margin: 0;
+}
+#night {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100lvh;
+	background: #000;
+}
+.era {
+	position: relative;
+	/* main.ts sets the exact height (timeline.ts) */
+	height: 450lvh;
+	clip-path: inset(0);
+	touch-action: manipulation;
+}
+.screen {
+	position: fixed;
+	inset: 0 0 auto;
+	height: 100lvh;
+	pointer-events: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.screen button {
+	pointer-events: auto;
+}
+.top {
+	position: absolute;
+	top: max(7svh, calc(env(safe-area-inset-top) + 18px));
+	left: var(--gap);
+	right: var(--gap);
+	text-align: center;
+}
+.bottom {
+	position: absolute;
+	bottom: var(--low);
+	left: var(--gap);
+	right: var(--gap);
+	text-align: center;
+}
+[data-cue] {
+	visibility: hidden;
+}
+[data-cue].on {
+	visibility: visible;
+}
+button {
+	min-height: 46px;
+	padding: 0 20px;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+button:focus-visible {
+	outline: 3px solid #ffd257;
+	outline-offset: 3px;
+}
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	justify-content: center;
+}
+.hidden-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+#sound {
+	position: fixed;
+	top: max(12px, env(safe-area-inset-top));
+	right: max(12px, env(safe-area-inset-right));
+	width: 46px;
+	padding: 0;
+	border: 1px solid rgb(255 255 255 / 0.3);
+	border-radius: 50%;
+	background: rgb(0 0 0 / 0.45);
+}
+#sound svg {
+	width: 22px;
+	margin: 11px;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 1.7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	display: block;
+}
+#sound[aria-pressed='true'] .cross,
+#sound[aria-pressed='false'] .waves {
+	display: none;
+}
+#note {
+	position: fixed;
+	left: 50%;
+	bottom: calc(max(22px, env(safe-area-inset-bottom)) + 4px);
+	padding: 10px 18px;
+	border-radius: 8px;
+	background: rgb(0 0 0 / 0.8);
+	opacity: 0;
+	transform: translate(-50%, 12px);
+	transition: 0.3s;
+	pointer-events: none;
+}
+#note.on {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+.flat-only .screen {
+	background: rgb(6 9 28);
+}

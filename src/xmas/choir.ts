@@ -1,7 +1,7 @@
 // The elves' choir. A voice is a buzzing tone through three resonances (formants); moving them
 // makes syllables: "la", "di", "dum", "ba", "hm". Every elf has a throat size, a tuning and a
 // sense of time of its own, and none of them has practised.
-import type { Graph } from './audio.ts';
+import type { Graph } from '../greetings/audio.ts';
 
 type Vowel = 'a' | 'i' | 'o' | 'u' | 'm';
 type Triple = readonly [number, number, number];

@@ -1,7 +1,7 @@
 // Looking at the globe: turning in every direction, zoom, and flying to a house. The camera
 // circles the globe; for the viewer it is the globe that turns, so gravity points down on the
 // screen and the snow falls into the dome when the globe is upside down.
-import { lookAt, multiply, perspective, type Mat4, type Vec3 } from './mat.ts';
+import { lookAt, multiply, perspective, type Mat4, type Vec3 } from '../greetings/mat.ts';
 
 export const TAN = Math.tan(0.28);
 export const PITCH = 0.36;

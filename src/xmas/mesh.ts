@@ -1,6 +1,6 @@
 // Builds one big triangle mesh out of simple solids. A vertex has 12 floats:
 // position 3, normal 3, color 3, then kind (see KIND), house (-1 = none), seed.
-import type { Vec3 } from './mat.ts';
+import type { Vec3 } from '../greetings/mat.ts';
 
 export const FLOATS = 12;
 export const KIND = {

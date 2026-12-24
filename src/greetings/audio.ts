@@ -7,10 +7,11 @@ export interface Graph {
 	master: GainNode;
 	/** Input for music: dry plus a snowy, small hall */
 	music: AudioNode;
+	/** Input for finished recordings: past the limiter, which would flatten an orchestra */
+	record: GainNode;
 	noise: AudioBuffer;
 }
 
-const KEY = 'xmas-mute';
 const MASTER = 0.55;
 
 /** Two seconds of decaying noise: the echo of a small hall. */
@@ -36,28 +37,33 @@ function buildGraph(ctx: AudioContext): Graph {
 	wet.gain.value = 0.35;
 	music.connect(master);
 	music.connect(echo).connect(wet).connect(master);
+	const record = ctx.createGain();
+	record.gain.value = 0;
+	record.connect(ctx.destination);
 	const noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
 	const data = noise.getChannelData(0);
 	for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-	return { ctx, master, music, noise };
+	return { ctx, master, music, record, noise };
 }
 
-function readOn(): boolean {
+function readOn(key: string): boolean {
 	try {
-		return localStorage.getItem(KEY) !== '1';
+		return localStorage.getItem(key) !== '1';
 	} catch {
 		return true;
 	}
 }
 
-export function createAudio() {
+/** `key`: where the choice of this page is remembered */
+export function createAudio(key: string) {
 	let graph: Graph | null = null;
-	let on = readOn();
+	let on = readOn(key);
 
 	function sync() {
 		if (!graph) return;
 		const audible = on && !document.hidden;
-		graph.master.gain.setTargetAtTime(audible ? MASTER : 0, graph.ctx.currentTime, 0.08);
+		for (const out of [graph.master, graph.record])
+			out.gain.setTargetAtTime(audible ? MASTER : 0, graph.ctx.currentTime, 0.08);
 		if (audible) void graph.ctx.resume();
 		else
 			setTimeout(() => {
@@ -82,7 +88,7 @@ export function createAudio() {
 		toggle() {
 			on = !on;
 			try {
-				localStorage.setItem(KEY, on ? '0' : '1');
+				localStorage.setItem(key, on ? '0' : '1');
 			} catch {
 				// storage blocked: the choice is not remembered
 			}
