@@ -1,0 +1,1 @@
+import{t as e}from"./silvester2026-3d-shaderStore-D4V7QCD9.js";var r="pointCloudVertex",d="#if defined(POINTSIZE) && !defined(WEBGPU)\ngl_PointSize=pointSize;\n#endif\n";e.IncludesShadersStore[r]||(e.IncludesShadersStore[r]=d);var n={name:r,shader:d};export{n as t};

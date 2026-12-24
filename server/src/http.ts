@@ -47,6 +47,7 @@ const TYPES: Record<string, string> = {
 	'.woff': 'font/woff',
 	'.woff2': 'font/woff2',
 	'.pdf': 'application/pdf',
+	'.wasm': 'application/wasm',
 };
 
 /** Vite writes content-hashed names into /assets/; everything else may change on a deploy. */
@@ -187,7 +188,7 @@ async function serveApi(
 }
 
 /** Pages in a folder of their own: the address without the slash leads there */
-const PAGES = new Set(['/xmas', '/silvester']);
+const PAGES = new Set(['/xmas', '/silvester', '/silvester2026']);
 
 export function createAppServer({ handler, xmas, clientDir, log }: AppOptions): Server {
 	const routes = apiRoutes(handler, xmas);
