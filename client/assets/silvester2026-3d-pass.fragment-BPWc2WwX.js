@@ -1,0 +1,1 @@
+import{t as e}from"./silvester2026-3d-shaderStore-D4V7QCD9.js";var r="passPixelShader",a="varying vec2 vUV;uniform sampler2D textureSampler;\n#define CUSTOM_FRAGMENT_DEFINITIONS\nvoid main(void) \n{gl_FragColor=texture2D(textureSampler,vUV);}";e.ShadersStore[r]||(e.ShadersStore[r]=a);var t={name:r,shader:a};export{t as passPixelShader};

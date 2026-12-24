@@ -1,0 +1,1 @@
+import{F as s,M as e,i as t,m as o}from"./disclose-version-CzRs3Pbt.js";var a=new Set(["$$slots","$$events","$$legacy"]),i=s('<svg><path fill="currentColor" d="M15.41 16.58L10.83 12l4.58-4.59L14 6l-6 6l6 6z"></path></svg>');function l(s,l){const r=t(l,a);var n=i();o(n,()=>({viewBox:"0 0 24 24",width:"1.2em",height:"1.2em",...r})),e(s,n)}export{l as t};

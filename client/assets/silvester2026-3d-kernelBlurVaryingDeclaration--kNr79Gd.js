@@ -1,0 +1,1 @@
+import{t as r}from"./silvester2026-3d-shaderStore-D4V7QCD9.js";var e="kernelBlurVaryingDeclaration",a="varying vec2 sampleCoord{X};";r.IncludesShadersStore[e]||(r.IncludesShadersStore[e]=a);var s={name:e,shader:a};export{s as t};
