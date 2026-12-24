@@ -1,0 +1,1 @@
+import{B as t,C as e,L as s,y as a}from"./index-BL44PVfp.js";var o=new Set(["$$slots","$$events","$$legacy"]),l=t('<svg><path fill="currentColor" d="M15.41 16.58L10.83 12l4.58-4.59L14 6l-6 6l6 6z"></path></svg>');function r(t,r){const i=a(r,o);var n=l();e(n,()=>({viewBox:"0 0 24 24",width:"1.2em",height:"1.2em",...i})),s(t,n)}export{r as t};

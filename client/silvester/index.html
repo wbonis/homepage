@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Silvester. Bitte nach unten scrollen.</title>
+		<meta name="description" content="Fängt an wie 1987. Wird besser. Von Wim und Julia." />
+		<meta name="robots" content="noindex" />
+		<meta name="theme-color" content="#000000" />
+		<link rel="icon" href="/silvester/icon.svg" type="image/svg+xml" />
+		<meta property="og:locale" content="de_DE" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Silvester. Bitte nach unten scrollen." />
+		<meta property="og:description" content="Fängt an wie 1987. Wird besser. Von Wim und Julia." />
+		<meta property="og:url" content="https://www.bonis.de/silvester/" />
+		<meta property="og:image" content="https://www.bonis.de/silvester/og.jpg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script type="module" crossorigin src="/assets/silvester-BQ_k6rNj.js"></script>
+		<link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-axk1WA_r.js">
+		<link rel="modulepreload" crossorigin href="/assets/preload-helper-ByC-Lf5p.js">
+		<link rel="modulepreload" crossorigin href="/assets/greetings-shared-KPUAmAnt.js">
+		<link rel="stylesheet" crossorigin href="/assets/silvester-jO6W5kSF.css">
+	<link rel="manifest" href="/manifest.webmanifest"></head>
+	<body>
+		<canvas id="night" aria-hidden="true"></canvas>
+
+		<main>
+			<section class="era btx">
+				<div class="screen">
+					<canvas id="videotex" aria-hidden="true"></canvas>
+					<p class="hidden-text">
+						Silvester-Dienst 1987. Die Grafik wird übertragen. Weiter mit Raute, oder nach unten
+						scrollen.
+					</p>
+				</div>
+			</section>
+
+			<section class="era demo">
+				<div class="screen">
+					<canvas id="scroller" aria-hidden="true"></canvas>
+					<p class="hidden-text">
+						1992. Grüße gehen raus an alle Freunde, an Julia, und an alle, die ihre Disketten nie
+						zurückgegeben haben.
+					</p>
+				</div>
+			</section>
+
+			<section class="era web">
+				<div class="screen">
+					<div class="top" data-cue="-2,0.94">
+						<h2>~*~ SiLvEsTeR-hOmEpAgE ~*~</h2>
+						<p class="marquee">
+							<span>
+								+++ Herzlich willkommen auf unserer Homepage +++ Neu: jetzt mit 256 Farben +++ Bitte
+								nicht den Monitor anzünden +++
+							</span>
+						</p>
+					</div>
+					<figure class="webmaster" data-cue="0,0.36" data-frame>
+						<img id="webmaster" data-photo="web" alt="Wim als Webmaster, neunziger Jahre" />
+						<figcaption>Der Webmaster (62 KB, bitte warten)</figcaption>
+					</figure>
+					<figure class="webmaster" data-cue="0.38,0.64" data-frame>
+						<img data-photo="gabi" alt="Gabi am Telefon hinter einem Röhrenmonitor" />
+						<figcaption>Unsere Hotline: Gabi (leider besetzt)</figcaption>
+					</figure>
+					<figure class="webmaster" data-cue="0.66,0.94" data-frame>
+						<div class="pair">
+							<img data-photo="gallery1" alt="Wim mit langen blonden Haaren, 1998" />
+							<img data-photo="gallery2" alt="Wim mit langen grauen Haaren, 1998" />
+						</div>
+						<figcaption>Meine Frisuren (2 von 2)</figcaption>
+					</figure>
+					<div class="bottom">
+						<p class="site" data-cue="0,0.3">
+							<b class="blink">NEU!</b> Diese Stadt wurde mit Paint gemalt.
+						</p>
+						<p class="site" data-cue="0.32,0.6">
+							Sie sind Besucher Nr. <span id="counter" class="counter">0001997</span><br />
+							(davon 1.996-mal Wim)
+						</p>
+						<p class="site" data-cue="0.62,0.94">
+							🚧 Unser Gästebuch ist leider voll. 🚧<br />
+							<small>Optimiert für 640 x 480 und Netscape 4.0</small>
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="era poly">
+				<div class="screen">
+					<div class="top" data-cue="0,0.95">
+						<p class="player">SPIELER 1 &nbsp; <span>&#9829;&#9829;&#9829;</span></p>
+					</div>
+					<div class="hero" data-cue="0,0.95" data-frame aria-hidden="true">
+						<div class="cube">
+							<img data-photo="poly" alt="" />
+							<img data-photo="poly2" alt="" />
+							<img data-photo="poly3" alt="" />
+							<img data-photo="poly4" alt="" />
+						</div>
+					</div>
+					<p class="bottom start" data-cue="0.02,0.42">DRÜCKE START</p>
+					<p class="bottom start" data-cue="0.46,0.95">1999: UNGLAUBLICH, DIESE GRAFIK.</p>
+				</div>
+			</section>
+
+			<section class="era flash">
+				<div class="screen">
+					<div class="loader" data-cue="-2,0.3">
+						<p>LOADING <span id="percent">0</span>%</p>
+						<div class="bar"><i id="bar"></i></div>
+						<button id="skip" type="button">SKIP INTRO &raquo;</button>
+						<p id="skipped" role="status"></p>
+					</div>
+					<div class="top" data-cue="0.34,0.95">
+						<h2 class="gloss" data-text="silvestr">silvestr<sup>BETA</sup></h2>
+					</div>
+					<div class="shiny" data-cue="0.44,0.68" data-frame>
+						<img data-photo="flash" alt="Wim mit roten Haaren vor einem Kalender für 2003" />
+					</div>
+					<div class="shiny other" data-cue="0.7,0.95" data-frame>
+						<img data-photo="flash2" alt="Wim lacht, mit noch röteren Haaren" />
+					</div>
+					<p class="bottom tag" data-cue="0.44,0.68">
+						Das Feuerwerk zum Mitmachen. Jetzt mit Tags.
+					</p>
+					<p class="bottom tag" data-cue="0.7,0.95">
+						Lade deine Freunde ein!<br />Du hast noch 5 Einladungen.
+					</p>
+				</div>
+			</section>
+
+			<section class="era photo">
+				<div class="screen">
+					<div class="bottom card" data-cue="0.05,0.34">
+						<img data-photo="photo" alt="Julia und Wim, Wange an Wange" />
+						<p class="likes">&#9829; 11 Gefällt mir</p>
+						<p>
+							<b>wim</b> Mein Handy macht jetzt Fotos wie von 1974!
+							<span>#silvester #feuerwerk #nofilter</span>
+						</p>
+					</div>
+					<div class="bottom card" data-cue="0.36,0.64">
+						<img data-photo="photo2" alt="Julia lehnt an Wim, Wim trägt einen Hut" />
+						<p class="likes">&#9829; 12 Gefällt mir</p>
+						<p><b>wim</b> Neuer Hut. <span>#hut #derhutistneu #nofilter</span></p>
+					</div>
+					<div class="bottom card" data-cue="0.66,0.96">
+						<img data-photo="photo3" alt="Julia und Wim am Fluss vor einer Brücke" />
+						<p class="likes">&#9829; 13 Gefällt mir (Mama ist jetzt auch hier)</p>
+						<p><b>wim</b> Fluss. Brücke. Wir. <span>#fluss #brücke #wir</span></p>
+					</div>
+				</div>
+			</section>
+
+			<section class="era flat">
+				<div class="screen">
+					<div class="top" data-cue="0,0.95">
+						<h2>Silvester.<br />Neu gedacht.</h2>
+						<p class="lead" data-cue="0.1,0.95">Einfach. Schön. Einfach schön.</p>
+						<button id="more" class="ghost" type="button" data-cue="0.2,0.95">Mehr erfahren</button>
+					</div>
+					<div class="avatar" data-cue="0.3,0.95" data-frame>
+						<img data-photo="flat2" alt="Wim und Julia in der Sonne" />
+						<img data-photo="flat" alt="Julia und Wim stoßen mit Sekt an" />
+						<img data-photo="flat3" alt="Wim und Julia am Wasser" />
+					</div>
+					<div id="cookies" class="bottom" data-cue="0.42,0.95">
+						<p id="cookie-text">Dieses Feuerwerk verwendet Cookies.</p>
+						<div class="row">
+							<button class="ok" type="button">Akzeptieren</button>
+							<button class="ok" type="button">Auch akzeptieren</button>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="era call">
+				<div class="screen">
+					<div class="tiles" data-cue="0,0.96">
+						<p><i>👵</i><b>Oma (nur Stirn)</b></p>
+						<p><i>🧔</i><b>Bernd &#128263;</b></p>
+						<p data-cue="0.2,0.96"><i>🐈</i><b>Katze von Bernd</b></p>
+						<p data-cue="0.1,0.96" data-frame>
+							<img data-photo="call" alt="Wim ganz nah, Julia dahinter" /><b>Wim (zu nah dran)</b>
+						</p>
+						<p data-cue="0.26,0.96" data-frame>
+							<img data-photo="call2" alt="Wim und Julia in rosa Licht" /><b>Partyraum 2</b>
+						</p>
+						<p data-cue="0.34,0.96"><i>📶</i><b>Verbindung wird &hellip;</b></p>
+					</div>
+					<p class="bottom toast" data-cue="0.06,0.44">Du bist stummgeschaltet.</p>
+					<p class="bottom toast" data-cue="0.5,0.94">Hört ihr mich? Hallo? Prost! Hallo?</p>
+				</div>
+			</section>
+
+			<section class="era real">
+				<div class="screen">
+					<p class="line" data-cue="0.04,0.56">Keine Cookies. Kein Login.</p>
+					<figure class="moment" data-cue="0.08,0.19" data-frame>
+						<img data-photo="year2000" alt="Wim, Steve und Gabi in der Silvesternacht 2000" />
+						<figcaption>2000</figcaption>
+					</figure>
+					<figure class="moment" data-cue="0.2,0.31" data-frame>
+						<img data-photo="year2012" alt="Julia und Wim auf dem Sofa, Wim mit Fliege" />
+						<figcaption>2012</figcaption>
+					</figure>
+					<figure class="moment" data-cue="0.32,0.43" data-frame>
+						<img data-photo="year2021" alt="Julia und Wim stoßen an" />
+						<figcaption>2021</figcaption>
+					</figure>
+					<figure class="moment" data-cue="0.44,0.55" data-frame>
+						<img data-photo="year2023" alt="Wim und Julia in blauem Licht" />
+						<figcaption>2023</figcaption>
+					</figure>
+					<p class="line" data-cue="0.62,0.95">Nur diese Nacht.</p>
+					<div class="moment" data-cue="0.68,0.95" data-frame>
+						<img data-photo="real" alt="Julia und Wim mit Sekt im Silvesternebel" />
+					</div>
+				</div>
+			</section>
+
+			<section class="era light">
+				<div class="screen">
+					<p class="line" data-cue="0.02,0.13">Und irgendwann?</p>
+					<p class="line" data-cue="0.16,0.27">Nur noch Licht.</p>
+					<p class="line middle" data-cue="0.495,0.575">Tief einatmen.</p>
+					<div class="greeting" data-cue="0.955,9">
+						<h1>Auf ein gutes neues Jahr.</h1>
+						<p>Schön, dass es dich gibt.</p>
+						<p class="sign">Wim und Julia</p>
+						<div class="row">
+							<button class="share primary" type="button">Link teilen</button>
+							<button id="again" type="button">Noch mal 1987</button>
+						</div>
+						<p class="next">Und morgen früh? Weiter scrollen.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="era fly">
+				<div class="screen">
+					<p class="line" data-cue="0.02,0.36">Der erste Morgen.</p>
+					<div class="takeoff" data-cue="0.42,9">
+						<h2>Er gehört dir.</h2>
+						<p>Ein Flugzeug, eine Stadt, zwölf Wünsche.</p>
+						<div class="row">
+							<button id="fly" type="button" disabled>Selbst fliegen</button>
+							<button class="share" type="button">Link teilen</button>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<div id="hud" hidden>
+			<p class="count"><span id="wishes">0 / 12</span> Wünsche</p>
+			<p id="message" role="status"></p>
+			<div id="snap" aria-hidden="true"></div>
+			<div id="arrow" aria-hidden="true"><i></i></div>
+			<canvas id="map" width="260" height="260" aria-hidden="true"></canvas>
+			<div class="keys">
+				<button id="rocket" type="button">Rakete</button>
+				<button id="boost" type="button">Schub</button>
+			</div>
+			<button id="land" type="button">Landen</button>
+			<p class="help">
+				<span class="mouse"
+					>Maus oder Pfeiltasten: steuern &middot; Leertaste: Schub &middot; F: Rakete</span
+				>
+				<span class="finger">Finger ziehen: steuern</span>
+			</p>
+		</div>
+
+		<p id="note" role="status"></p>
+		<button id="sound" type="button" aria-pressed="true" aria-label="Ton ausschalten">
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
+				<path class="waves" d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" />
+				<path class="cross" d="m15.5 9.5 5 5m0-5-5 5" />
+			</svg>
+		</button>
+
+	</body>
+</html>

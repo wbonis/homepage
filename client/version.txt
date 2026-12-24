@@ -1,3 +1,3 @@
-Commit: 11a17ea (fix: the Christmas letter comes from Wim and Julia)
-Built: 2026-12-23 19:05 CET
+Commit: 2d62655 (feat: New Year's page at /silvester/)
+Built: 2026-12-24 01:26 CET
 Target: live
