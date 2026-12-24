@@ -22,5 +22,10 @@ for (const file of pages.sort()) {
 		count++;
 	}
 }
+const wasm = entries.filter((e) => e.isFile() && e.name.endsWith('.wasm'));
+if (wasm.length && !(csp.get('script-src') ?? []).includes("'wasm-unsafe-eval'")) {
+	process.stdout.write(`FAIL ${wasm[0].name}: script-src has no 'wasm-unsafe-eval'\n`);
+	count++;
+}
 process.stdout.write(`${pages.length} pages checked against the CSP, ${count} violations\n`);
 process.exitCode = count === 0 && pages.length > 0 ? 0 : 1;

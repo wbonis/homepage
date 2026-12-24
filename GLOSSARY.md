@@ -1,6 +1,6 @@
 # bonis.de greeting pages
 
-Seasonal pages for friends, next to the desktop homepage. Terms below belong to the New Year's page (`/silvester/`).
+Seasonal pages for friends, next to the desktop homepage. The first terms belong to the New Year's page (`/silvester/`), those under Marble run to `/silvester2026/`.
 
 ## Language
 
@@ -27,3 +27,29 @@ _Avoid_: Game, level, bonus
 **Wish**:
 One of twelve rings in the Flight. Flying through it collects its word.
 _Avoid_: Checkpoint, coin
+
+## Marble run
+
+**Machine**:
+The whole chain reaction, from the bottle to the fall of the old year. One tap starts it; it does not stop in between.
+
+**Step**:
+A section of the Machine: ready, pop, dominoes, chimes, cannon, flight, funnel, ride, jump, strike, fuse, swing, crash. Each one starts when the one before has physically done its work.
+
+**Chimes**:
+The second marble's track with 14 gates. Rolling through them plays the first line of "Auld Lang Syne"; the orchestra takes over at the crash.
+
+**Old year / new year**:
+"2026" of loose blocks that the mirror ball knocks down, and "2027" that gathers behind the ruins.
+
+**Lanterns**:
+The photos from the dominoes, rising around the new year at the end.
+
+**Ride**:
+The track from the funnel through the looping and the curve to the ramp. The Jump leads from there through the burning hoop into the bottles.
+
+**Fuse**:
+The cord that burns for ten seconds, with the countdown, and then releases the mirror ball.
+
+**Roam**:
+Free flight after the greeting. The visitor steers the camera and throws balls; a ball thrown into the sky becomes a rocket, and the new year can be knocked down.

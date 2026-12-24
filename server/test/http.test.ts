@@ -118,7 +118,7 @@ test('API routes, with and without trailing slash; wrong method 405; unknown 404
 });
 
 test('greeting pages redirect to their folder, the village API answers', async () => {
-	for (const page of ['/xmas', '/silvester']) {
+	for (const page of ['/xmas', '/silvester', '/silvester2026']) {
 		const res = await fetch(`${base}${page}`, { redirect: 'manual' });
 		assert.equal(res.status, 301);
 		assert.equal(res.headers.get('location'), `${page}/`);

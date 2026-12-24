@@ -1,0 +1,266 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+}
+
+html,
+body {
+	height: 100%;
+	overflow: hidden;
+	background: #05060f;
+	color: #fff6e6;
+	font-family: Inter, system-ui, sans-serif;
+	font-weight: 600;
+}
+
+#stage {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	outline: none;
+	touch-action: none;
+	cursor: pointer;
+	transition: opacity 1.4s;
+}
+
+[data-step='loading'] #stage,
+[data-step='failed'] #stage {
+	opacity: 0;
+}
+
+.loading,
+.failed {
+	position: fixed;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	padding: 2rem;
+	text-align: center;
+	line-height: 1.6;
+	pointer-events: none;
+	transition: opacity 0.6s;
+}
+
+body:not([data-step='loading']) .loading,
+body:not([data-step='failed']) .failed {
+	opacity: 0;
+	visibility: hidden;
+}
+
+.title,
+.greeting {
+	position: fixed;
+	left: 0;
+	right: 0;
+	text-align: center;
+	pointer-events: none;
+	opacity: 0;
+	text-shadow: 0 2px 24px rgb(0 0 0 / 0.7);
+}
+
+.title {
+	bottom: max(9vh, 3rem);
+	transition: opacity 0.5s;
+}
+
+.title h1 {
+	font-size: clamp(1.8rem, 5.2vw, 4rem);
+	line-height: 1.08;
+	letter-spacing: -0.035em;
+}
+
+[data-step='ready'] .title {
+	opacity: 1;
+	transition: opacity 1.6s 0.8s;
+}
+
+.greeting {
+	bottom: max(6vh, 2rem);
+	padding: 0 1.2rem;
+	visibility: hidden;
+}
+
+[data-greeting] .greeting {
+	visibility: visible;
+	opacity: 1;
+	transition: opacity 2.4s;
+}
+
+.wish {
+	font-size: clamp(1.7rem, 4vw, 2.9rem);
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+}
+
+.dear {
+	margin-top: 0.5rem;
+	font-size: clamp(1.1rem, 2.6vw, 1.8rem);
+}
+
+.names {
+	margin-top: 0.7rem;
+	color: #ffcf70;
+	font-size: clamp(1rem, 2vw, 1.3rem);
+}
+
+button {
+	border: 0;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	background: rgb(10 12 28 / 0.6);
+}
+
+button:focus-visible {
+	outline: 3px solid #ffcf70;
+	outline-offset: 3px;
+}
+
+#again {
+	margin-top: 1.2rem;
+	padding: 0.75rem 1.5rem;
+	border-radius: 999px;
+	pointer-events: auto;
+}
+
+#mute {
+	position: fixed;
+	top: max(1rem, env(safe-area-inset-top));
+	right: max(1rem, env(safe-area-inset-right));
+	width: 2.9rem;
+	height: 2.9rem;
+	padding: 0.7rem;
+	border-radius: 50%;
+}
+
+#mute svg {
+	display: block;
+	fill: currentcolor;
+}
+
+#mute .waves {
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2;
+	stroke-linecap: round;
+}
+
+#mute[aria-pressed='true'] .waves {
+	display: none;
+}
+
+/* wide screens: the bottle and its label stay free */
+@media (min-aspect-ratio: 1/1) {
+	.title {
+		left: max(5vw, 1.5rem);
+		text-align: left;
+	}
+}
+
+#countdown {
+	position: fixed;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	font-size: min(46vh, 60vw);
+	line-height: 1;
+	letter-spacing: -0.06em;
+	color: #ffcf70;
+	text-shadow: 0 0 60px rgb(255 120 30 / 0.7);
+	pointer-events: none;
+	animation: count 1s ease-out both;
+}
+
+@keyframes count {
+	from {
+		opacity: 0.95;
+		transform: scale(1.25);
+	}
+
+	to {
+		opacity: 0.12;
+		transform: scale(0.8);
+	}
+}
+
+.hint {
+	position: fixed;
+	top: max(1.4rem, env(safe-area-inset-top));
+	left: 1.2rem;
+	right: 5rem;
+	font-size: 0.95rem;
+	line-height: 1.4;
+	opacity: 0;
+	pointer-events: none;
+	text-shadow: 0 1px 12px #000;
+}
+
+[data-greeting] .hint {
+	opacity: 1;
+	transition: opacity 1.2s 3s;
+}
+
+#stick {
+	position: fixed;
+	left: max(1.4rem, env(safe-area-inset-left));
+	bottom: max(1.6rem, env(safe-area-inset-bottom));
+	width: 7rem;
+	height: 7rem;
+	border-radius: 50%;
+	display: none;
+	place-content: center;
+	background: rgb(255 255 255 / 0.1);
+	border: 2px solid rgb(255 255 255 / 0.25);
+	touch-action: none;
+}
+
+#stick i {
+	width: 2.9rem;
+	height: 2.9rem;
+	border-radius: 50%;
+	background: rgb(255 240 215 / 0.75);
+	pointer-events: none;
+}
+
+.touch {
+	display: none;
+}
+
+@media (pointer: coarse) {
+	.mouse {
+		display: none;
+	}
+
+	.touch {
+		display: inline;
+	}
+
+	[data-roam] #stick {
+		display: grid;
+	}
+}
+
+/* the visitor flies: only the button stays */
+[data-roam] .greeting p {
+	opacity: 0;
+	transition: opacity 0.8s;
+}
+
+[data-roam] .greeting {
+	left: auto;
+	right: max(0.4rem, env(safe-area-inset-right));
+	bottom: max(1rem, env(safe-area-inset-bottom));
+	transition: none;
+}
+
+[data-roam] .greeting p {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#countdown {
+		animation: none;
+		opacity: 0.5;
+	}
+}

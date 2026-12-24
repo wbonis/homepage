@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Bitte nicht auf die Flasche tippen.</title>
+		<meta
+			name="description"
+			content="Eine Flasche, eine Kugel, 44 Bilder und ein altes Jahr, das weg muss. Von Wim und Julia."
+		/>
+		<meta name="robots" content="noindex" />
+		<meta name="theme-color" content="#05060f" />
+		<link rel="icon" href="/silvester/icon.svg" type="image/svg+xml" />
+		<meta property="og:locale" content="de_DE" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Bitte nicht auf die Flasche tippen." />
+		<meta
+			property="og:description"
+			content="Eine Flasche, eine Kugel, 44 Bilder und ein altes Jahr, das weg muss. Von Wim und Julia."
+		/>
+		<meta property="og:url" content="https://www.bonis.de/silvester2026/" />
+		<meta property="og:image" content="https://www.bonis.de/silvester2026/og.jpg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+	</head>
+	<body data-step="loading">
+		<canvas id="stage" aria-label="Eine riesige Kugelbahn bei Nacht"></canvas>
+		<p class="loading" role="status">Der Sekt wird kalt gestellt …</p>
+		<p class="failed">
+			Dieser Browser schafft die Kugelbahn nicht. Auf ein gutes neues Jahr. Schön, dass es dich
+			gibt. Wim und Julia
+		</p>
+		<header class="title">
+			<h1>Bitte nicht auf<br />die Flasche tippen.</h1>
+		</header>
+		<section class="greeting" aria-live="polite">
+			<p class="wish">Auf ein gutes neues Jahr.</p>
+			<p class="dear">Schön, dass es dich gibt.</p>
+			<p class="names">Wim und Julia</p>
+			<button id="again" type="button">Noch mal</button>
+		</section>
+		<p id="countdown" aria-live="assertive"></p>
+		<p class="hint">
+			<span class="mouse"
+				>Jetzt du: Ziehen zum Umsehen, WASD zum Fliegen, Klicken wirft Kugeln.</span
+			>
+			<span class="touch"
+				>Jetzt du: Wischen zum Umsehen, Stick zum Fliegen, Tippen wirft Kugeln.</span
+			>
+		</p>
+		<div id="stick" aria-hidden="true"><i></i></div>
+		<button id="mute" type="button" aria-label="Ton aus" aria-pressed="false">
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M4 9v6h4l5 4V5L8 9z" />
+				<path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" />
+			</svg>
+		</button>
+		<script type="module" src="/src/silvester2026/main.ts"></script>
+	</body>
+</html>

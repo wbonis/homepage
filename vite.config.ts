@@ -29,8 +29,8 @@ export default defineConfig({
 			workbox: {
 				globIgnores: [
 					'**/node_modules/**/*',
-					'{xmas,silvester}/**',
-					'**/{xmas,silvester,greetings}-*',
+					'{xmas,silvester,silvester2026}/**',
+					'**/{xmas,silvester,silvester2026,greetings}-*',
 					'pages-sw.js',
 				],
 				navigateFallbackAllowlist: [/^\/(\?.*)?$/],
@@ -93,14 +93,27 @@ export default defineConfig({
 		minify: 'terser',
 		cssMinify: 'lightningcss',
 		rollupOptions: {
+			// or shared helpers end up in the desktop app, and a greeting page starts that app too
+			experimental: { chunkOptimization: { mergeCommonChunks: false } },
 			input: {
 				index: new URL('./index.html', import.meta.url).pathname,
 				xmas: new URL('./xmas/index.html', import.meta.url).pathname,
 				silvester: new URL('./silvester/index.html', import.meta.url).pathname,
+				silvester2026: new URL('./silvester2026/index.html', import.meta.url).pathname,
 			},
 			output: {
-				// one recognizable name, so the desktop app does not load it ahead
-				manualChunks: (id) => (id.includes('/src/greetings/') ? 'greetings-shared' : undefined),
+				codeSplitting: {
+					groups: [{ name: 'greetings-shared', test: /\/src\/greetings\// }],
+				},
+				// the 3D engine is only for /silvester2026/; the rules above go by the name
+				chunkFileNames: ({ moduleIds }) =>
+					moduleIds.some((id) => id.includes('@babylonjs'))
+						? 'assets/silvester2026-3d-[name]-[hash].js'
+						: 'assets/[name]-[hash].js',
+				assetFileNames: ({ names }) =>
+					names.some((name) => name.endsWith('.wasm'))
+						? 'assets/silvester2026-[name]-[hash][extname]'
+						: 'assets/[name]-[hash][extname]',
 			},
 		},
 	},

@@ -73,7 +73,16 @@ Separate page without Svelte: `xmas/index.html` + `src/xmas/` (WebGL2 snow globe
 
 Separate page without Svelte and without a server part: `silvester/index.html` + `src/silvester/` (WebGL2). The same city is drawn in ten eras while scrolling; `timeline.ts` maps scroll position to eras (`style` picks the look in the shaders), `arrange.ts` arranges one melody per era; the finale and the Flight play recordings (`recordings.ts`, sources in `musik/README.md`). After the finale comes the Flight (`fly/`): a coast city with its own renderer, on autopilot or steered by the visitor; `silvester-flight.ts` is loaded late and must keep that name (prefetch and precache rules go by it). Terms: `GLOSSARY.md`. Code shared with the village: `src/greetings/`. Tests: `tests/silvester.test.ts`, `tests/silvester-flight.test.ts`.
 
-The photos in `src/silvester/fotos/` show Wim, family and friends. Wim decided on 2026-12-24 to have these in this public repository; ask before adding more. They are WebP, at most 720 px, without metadata. Without a file its frame is left out (`photos.ts`).
+## Marble run (`/silvester2026/`)
+
+Separate page without Svelte and without a server part: `silvester2026/index.html` + `src/silvester2026/` (Babylon.js, Havok physics as WebAssembly). One tap on the bottle starts a real chain reaction: marble, photo dominoes, chimes, cannon, funnel, looping, burning hoop, champagne bottles, fuse with countdown, mirror ball, the old year falls, the new one lights up. Afterwards the visitor flies freely and throws balls.
+
+- `machine/`: layout (`course.ts`, from the cannon on `ride.ts`), thrown balls (`play.ts`), bodies and order of events (`machine.ts`), the marble's tune (`notes.ts`, positions measured from the simulation: moving the chimes means measuring again). Runs without a picture in `tests/silvester2026.test.ts`; run it after every change of the layout.
+- `stage/`: materials, reflections, backdrop, props, lens. `show/`: camera (`ride-shots.ts` for the wild part), what happens at each step (`acts.ts`), free flight (`roam.ts`), sparks, finale, lanterns, sound. Photos and recordings come from `src/silvester/` (`fotos/`, `musik/README.md`): changing them changes both pages.
+- WebAssembly needs `'wasm-unsafe-eval'` in the CSP of the Plesk plan; `pnpm test:csp` fails without it.
+- Chunks of the engine are named `silvester2026-*` (`vite.config.ts`), so the desktop app neither prefetches nor precaches them.
+
+The photos in `src/silvester/fotos/` show Wim, family and friends. Wim decided on 2026-12-24 to have these in this public repository; ask before adding more. They are WebP, at most 720 px, without metadata. Without a file its frame is left out (`src/silvester/photos.ts`).
 
 A new page of this kind needs: an input in `vite.config.ts`, its name in the workbox `globIgnores` and in `prefetch-plugin.ts`, and a redirect in `server/src/http.ts` (`PAGES`).
 
